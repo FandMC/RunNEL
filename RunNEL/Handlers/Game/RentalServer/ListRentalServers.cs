@@ -19,21 +19,15 @@ public class ListRentalServers
 {
     public ListRentalServersResult Execute(int offset, int limit)
     {
-        Log.Debug("[RentalServer] ListRentalServers.Execute: offset={Offset}, limit={Limit}", offset, limit);
-        
         var user = UserManager.Instance.GetLastAvailableUser();
         if (user == null)
         {
-            Log.Debug("[RentalServer] ListRentalServers: 用户未登录");
             return new ListRentalServersResult { NotLogin = true };
         }
-        
-        Log.Debug("[RentalServer] ListRentalServers: userId={UserId}", user.UserId);
 
         try
         {
             var result = AppState.X19.GetRentalGameList(user.UserId, user.AccessToken, offset);
-            Log.Debug("[RentalServer] GetRentalGameList result: Code={Code}, Count={Count}", result.Code, result.Data?.Count() ?? 0);
             
             var items = result.Data?.Select(item => new RentalServerItem
             {
@@ -45,7 +39,6 @@ public class ListRentalServers
             }).ToList() ?? new();
             
             var hasMore = items.Count >= limit;
-            Log.Debug("[RentalServer] ListRentalServers: 找到 {Count} 个服务器, hasMore={HasMore}", items.Count, hasMore);
             return new ListRentalServersResult { Success = true, Items = items, HasMore = hasMore };
         }
         catch (System.Exception ex)

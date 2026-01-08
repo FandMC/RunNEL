@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Page
-    x:Class="RunNEL.HomePage"
+    x:Class="RunNEL.Page.HomePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:RunNEL"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:component="using:RunNEL.Component"
     mc:Ignorable="d">
 
     <Grid Padding="20" VerticalAlignment="Top">
@@ -19,8 +19,8 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <local:AnnouncementContent Grid.Column="0" Margin="0,0,8,0"/>
-            <local:AdContent Grid.Column="1" Margin="8,0,0,0"/>
+            <component:AnnouncementContent Grid.Column="0" Margin="0,0,8,0"/>
+            <component:AdContent Grid.Column="1" Margin="8,0,0,0"/>
         </Grid>
 
         <Border x:Name="UserInfoCard" Grid.Row="1" Margin="0,8,0,0" Padding="20" CornerRadius="8"

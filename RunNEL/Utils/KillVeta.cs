@@ -15,8 +15,8 @@ using System.Runtime.InteropServices;
 using Serilog;
 using System.Text;
 using RunNEL.type;
+using RunNEL.Component;
 using Microsoft.UI.Xaml;
-using RunNEL;
 
 namespace RunNEL.Utils;
 

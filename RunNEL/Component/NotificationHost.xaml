@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <UserControl
-    x:Class="RunNEL.NotificationHost"
+    x:Class="RunNEL.Component.NotificationHost"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:RunNEL">
+    xmlns:local="using:RunNEL.Component">
 
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Spacing="6">
         <ItemsControl ItemsSource="{x:Bind Items}">

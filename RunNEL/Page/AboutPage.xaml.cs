@@ -18,9 +18,9 @@ using System.Reflection;
 using Windows.Storage.Streams;
 using Microsoft.UI.Xaml.Media.Imaging;
 
-namespace RunNEL
+namespace RunNEL.Page
 {
-    public sealed partial class AboutPage : Page
+    public sealed partial class AboutPage
     {
         public static string PageTitle => "关于";
         

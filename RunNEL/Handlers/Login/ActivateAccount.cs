@@ -78,20 +78,18 @@ namespace RunNEL.Handlers.Login
             var userType = u.Type?.ToLowerInvariant() ?? string.Empty;
             switch (userType)
             {
-                case "password": // 4399 账号密码
+                case "password":
                     var pwdReq = JsonSerializer.Deserialize<Entities.Web.NEL.EntityPasswordRequest>(u.Details);
                     if (pwdReq == null) throw new Exception("无法解析4399登录信息");
                     return new Login4399().Execute(pwdReq.Account, pwdReq.Password);
 
-                case "netease": // 网易邮箱
-                    Log.Information("[ActivateAccount] 正在激活网易账号: {Email}", u.Details);
+                case "netease":
                     var neteaseReq = JsonSerializer.Deserialize<NeteaseLoginInfo>(u.Details);
                     if (neteaseReq == null) throw new Exception("无法解析网易登录信息");
                     var result = new LoginX19().Execute(neteaseReq.Email, neteaseReq.Password);
-                    Log.Information("[ActivateAccount] 网易账号激活完成: {Result}", result);
                     return result;
 
-                case "cookie": // Cookie 登录
+                case "cookie":
                     return new LoginCookie().Execute(u.Details);
 
                 default:

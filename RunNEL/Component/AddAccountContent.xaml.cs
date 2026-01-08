@@ -16,7 +16,7 @@ using RunNEL.Handlers.Login;
 using RunNEL.Manager;
 using Microsoft.UI.Xaml.Media.Imaging;
 
-namespace RunNEL
+namespace RunNEL.Component
 {
         public sealed partial class AddAccountContent : UserControl
         {

@@ -6,8 +6,9 @@
     xmlns:local="using:RunNEL"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:component="using:RunNEL.Component"
     mc:Ignorable="d"
-    Title="Open NEL">
+    Title="Run NEL">
 
     <Window.SystemBackdrop>
         <MicaBackdrop />
@@ -22,7 +23,7 @@
         <Grid Grid.Row="0" x:Name="AppTitleBar" VerticalAlignment="Top" Background="Transparent" Margin="0,-1,0,0">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,6,0,6">
                 <Image x:Name="AppTitleIcon" Width="24" Height="24" Source="ms-appx:///Assets/RunNEL.png" Margin="0,0,8,0"/>
-                <TextBlock x:Name="AppTitleTextBlock" Text="Open NEL" VerticalAlignment="Center"/>
+                <TextBlock x:Name="AppTitleTextBlock" Text="Run NEL" VerticalAlignment="Center"/>
             </StackPanel>
         </Grid>
 
@@ -37,7 +38,7 @@
         </NavigationView>
 
         <Grid Grid.Row="1" IsHitTestVisible="False">
-            <local:NotificationHost HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,16,0,0"/>
+            <component:NotificationHost HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,16,0,0"/>
         </Grid>
     </Grid>
 </Window>

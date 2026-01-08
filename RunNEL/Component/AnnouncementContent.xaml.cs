@@ -15,7 +15,7 @@ using System.Text.Json;
 using RunNEL.type;
 using Serilog;
 
-namespace RunNEL
+namespace RunNEL.Component
 {
     public sealed partial class AnnouncementContent : UserControl
     {

@@ -13,7 +13,7 @@ using System;
 using Microsoft.UI.Xaml;
 using RunNEL.Manager;
 
-namespace RunNEL
+namespace RunNEL.Component
 {
     public sealed partial class CaptchaContent : UserControl
     {

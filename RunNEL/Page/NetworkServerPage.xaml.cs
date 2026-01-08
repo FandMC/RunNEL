@@ -18,6 +18,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Codexus.Development.SDK.Entities;
 using Codexus.Game.Launcher.Entities;
+using RunNEL.Component;
 using RunNEL.Entities.Web.NetGame;
 using RunNEL.Handlers.Game.NetServer;
 using RunNEL.Manager;
@@ -26,9 +27,9 @@ using Serilog;
 using Windows.ApplicationModel.DataTransfer;
 using static RunNEL.Utils.StaTaskRunner;
 
-namespace RunNEL;
+namespace RunNEL.Page;
 
-public sealed partial class NetworkServerPage : Page, INotifyPropertyChanged
+public sealed partial class NetworkServerPage : INotifyPropertyChanged
 {
     public static string PageTitle => "网络服务器";
 

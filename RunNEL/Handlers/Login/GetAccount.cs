@@ -31,25 +31,19 @@ public class GetAccount
             EntityId = u.UserId,
             Channel = u.Channel,
             Status = u.Authorized ? "online" : "offline",
-            Alias = u.Alias ?? string.Empty
+            Alias = u.Alias
         }).ToList();
     }
 
     public static object[] GetAccountItems()
     {
         var users = UserManager.Instance.GetUsersNoDetails();
-        return users.Select(u => new { entityId = u.UserId, channel = u.Channel, status = u.Authorized ? "online" : "offline", alias = u.Alias ?? string.Empty }).ToArray();
+        return users.Select(u => new { entityId = u.UserId, channel = u.Channel, status = u.Authorized ? "online" : "offline", alias = u.Alias}).ToArray();
     }
 
     public static bool HasAuthorizedUser()
     {
         var users = UserManager.Instance.GetUsersNoDetails();
         return users.Any(u => u.Authorized);
-    }
-
-    public object Execute(string entityId)
-    {
-        var items = GetAccountItems();
-        return new { type = "accounts", items };
     }
 }

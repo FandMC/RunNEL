@@ -22,7 +22,6 @@ using Codexus.Game.Launcher.Services.Java;
 using Codexus.Game.Launcher.Utils;
 using Codexus.Interceptors;
 using RunNEL.Core.Utils;
-using Codexus.OpenSDK;
 using Serilog;
 
 namespace RunNEL.Handlers.Game.RentalServer;
@@ -62,14 +61,11 @@ public class JoinRentalGame
 
     public async Task<bool> StartAsync(string serverId, string serverName, string roleId, string password, string mcVersion)
     {
-        Log.Debug("[RentalServer] StartAsync: serverId={ServerId}, role={Role}, mcVersion={Version}", serverId, roleId, mcVersion);
         var available = UserManager.Instance.GetLastAvailableUser();
         if (available == null) return false;
 
         var pwd = string.IsNullOrWhiteSpace(password) ? null : password;
         var addressResult = AppState.X19.GetRentalGameServerAddress(available.UserId, available.AccessToken, serverId, pwd);
-        Log.Debug("[RentalServer] GetRentalGameServerAddress result: Code={Code}, Message={Message}, Data={Data}", 
-            addressResult.Code, addressResult.Message, JsonSerializer.Serialize(addressResult.Data));
         if (addressResult.Data == null)
         {
             Log.Error("无法获取租赁服地址");
@@ -78,7 +74,6 @@ public class JoinRentalGame
 
         var serverIp = addressResult.Data.McServerHost;
         var serverPort = addressResult.Data.McServerPort;
-        Log.Information("租赁服地址: {Ip}:{Port}", serverIp, serverPort);
 
         var roles = AppState.X19.GetRentalGameRolesList(available.UserId, available.AccessToken, serverId);
         var selected = roles.Data.FirstOrDefault(r => r.Name == roleId);
@@ -107,7 +102,7 @@ public class JoinRentalGame
             }
         }
         
-        string resolvedVersion = "";
+        string resolvedVersion;
         if (!string.IsNullOrEmpty(fullVersion) && Md5Mapping.TryGetMd5FromGameVersion(fullVersion, out _))
         {
             resolvedVersion = fullVersion;
@@ -207,8 +202,6 @@ public class JoinRentalGame
         GameManager.Instance.AddInterceptor(interceptor);
         _lastIp = interceptor.LocalAddress;
         _lastPort = interceptor.LocalPort;
-
-        await X19.InterconnectionApi.GameStartAsync(available.UserId, available.AccessToken, serverId);
         return true;
     }
 }

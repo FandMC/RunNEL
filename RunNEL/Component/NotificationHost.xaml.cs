@@ -18,9 +18,9 @@ using Windows.UI;
 using Microsoft.UI;
 using Microsoft.UI.Composition;
 
-namespace RunNEL
+namespace RunNEL.Component
 {
-    public sealed partial class NotificationHost : UserControl
+    public sealed partial class NotificationHost
     {
         public ObservableCollection<ToastItem> Items { get; } = new ObservableCollection<ToastItem>();
         public static NotificationHost Instance { get; private set; }
@@ -41,7 +41,6 @@ namespace RunNEL
             var inst = Instance;
             if (inst == null || string.IsNullOrWhiteSpace(text)) return;
             
-            // 确保在 UI 线程上执行
             if (inst.DispatcherQueue.HasThreadAccess)
             {
                 ShowGlobalInternal(inst, text, level);

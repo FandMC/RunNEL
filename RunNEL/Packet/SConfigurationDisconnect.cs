@@ -4,8 +4,8 @@ using Codexus.Development.SDK.Connection;
 using Codexus.Development.SDK.Entities;
 using Codexus.Development.SDK.Enums;
 using Codexus.Development.SDK.Packet;
-using Codexus.Development.SDK.Utils;
 using DotNetty.Buffers;
+using RunNEL.Component;
 using RunNEL.Manager;
 using RunNEL.type;
 using RunNEL.Core.Utils;
@@ -43,17 +43,6 @@ public class SConfigurationDisconnect : IPacket
 		{
 			Log.Warning("检测到ban消息: {Reason}", displayText);
 
-			/*
-			var banTypeComponent = new TextComponent
-			{
-				Text = $"\n\n",
-				Color = "yellow"
-			};
-			var wrapper = new TextComponent { Text = "" };
-			wrapper.Extra.Add(Reason);
-			wrapper.Extra.Add(banTypeComponent);
-			Reason = wrapper;
-			*/
 			if (AppState.AutoDisconnectOnBan == "close")
 			{
 				var interceptorId = connection.InterceptorId;

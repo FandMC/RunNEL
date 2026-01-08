@@ -11,13 +11,14 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
+using RunNEL.Component;
 using RunNEL.Handlers.Game.NetServer;
 using Windows.ApplicationModel.DataTransfer;
 using RunNEL.Handlers.Game;
 
-namespace RunNEL
+namespace RunNEL.Page
 {
-    public sealed partial class GamesPage : Page
+    public sealed partial class GamesPage
     {
         public static string PageTitle => "游戏";
         public ObservableCollection<GameSessionItem> Sessions { get; } = new ObservableCollection<GameSessionItem>();

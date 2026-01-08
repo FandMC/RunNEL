@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml.Controls;
 using RunNEL.Manager;
 
-namespace RunNEL;
+namespace RunNEL.Component;
 
 public class ThemedContentDialog : ContentDialog
 {

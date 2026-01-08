@@ -12,14 +12,15 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using RunNEL.Component;
 using RunNEL.Manager;
 using RunNEL.Handlers.Skin;
 using System.Threading.Tasks;
 using Serilog;
 
-namespace RunNEL
+namespace RunNEL.Page
 {
-    public sealed partial class SkinPage : Page, INotifyPropertyChanged
+    public sealed partial class SkinPage : INotifyPropertyChanged
     {
         public static string PageTitle => "皮肤";
         public ObservableCollection<SkinItem> Skins { get; } = new ObservableCollection<SkinItem>();

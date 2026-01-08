@@ -23,26 +23,21 @@ public class SearchServers
 {
     public ListServersResult Execute(string keyword, int offset, int pageSize)
     {
-        Log.Debug("[SearchServers] Execute: keyword={Keyword}, offset={Offset}, pageSize={PageSize}", keyword, offset, pageSize);
         var last = UserManager.Instance.GetLastAvailableUser();
         if (last == null)
         {
-            Log.Debug("[SearchServers] 用户未登录");
             return new ListServersResult { NotLogin = true };
         }
         try
         {
             var all = AppState.X19.GetAvailableNetGames(last.UserId, last.AccessToken, 0, 500);
-            Log.Debug("[SearchServers] API 返回: Code={Code}, DataCount={Count}", all.Code, all.Data?.Length ?? 0);
             var data = all.Data?.ToList() ?? new List<EntityNetGameItem>();
             var q = string.IsNullOrWhiteSpace(keyword) ? data.ToList() : data.Where(s => (s.Name ?? string.Empty).IndexOf(keyword!, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
-            Log.Debug("[SearchServers] 过滤后数量: {FilteredCount}", q.Count);
             var pageItems = q.Skip(offset).Take(pageSize).Select(s => new ServerItem { EntityId = s.EntityId, Name = s.Name }).ToList();
             var hasMore = offset + pageSize < q.Count;
-            Log.Debug("[SearchServers] 返回页面数量: {PageCount}, hasMore={HasMore}", pageItems.Count, hasMore);
             return new ListServersResult { Success = true, Items = pageItems, HasMore = hasMore };
         }
-        catch (System.Exception ex)
+        catch (Exception ex)
         {
             Log.Error(ex, "获取服务器列表失败");
             return new ListServersResult { Success = false, Message = "获取失败" };

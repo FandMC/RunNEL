@@ -15,9 +15,9 @@ using RunNEL.Manager;
 using RunNEL.type;
 using RunNEL.Utils;
 
-namespace RunNEL
+namespace RunNEL.Page
 {
-    public sealed partial class SettingsPage : Page
+    public sealed partial class SettingsPage
     {
         public static string PageTitle => "设置";
         bool _initing;

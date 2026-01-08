@@ -19,9 +19,9 @@ using Serilog;
 using System.Diagnostics;
 using RunNEL.Utils;
 
-namespace RunNEL
+namespace RunNEL.Page
 {
-    public sealed partial class PluginsPage : Page
+    public sealed partial class PluginsPage
     {
         public static string PageTitle => "插件";
 

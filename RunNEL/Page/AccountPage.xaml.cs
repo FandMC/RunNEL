@@ -12,14 +12,15 @@ using System.Collections.ObjectModel;
 using System;
 using Microsoft.UI.Xaml;
 using System.Threading.Tasks;
+using RunNEL.Component;
 using RunNEL.Handlers.Login;
 using RunNEL.Manager;
 using System.Linq;
 using Serilog;
 
-namespace RunNEL
+namespace RunNEL.Page
 {
-    public sealed partial class AccountPage : Page
+    public sealed partial class AccountPage
     {
         public static string PageTitle => "账号管理";
         public ObservableCollection<AccountModel> Accounts { get; } = new ObservableCollection<AccountModel>();

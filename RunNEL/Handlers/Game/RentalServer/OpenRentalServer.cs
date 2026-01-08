@@ -20,11 +20,9 @@ public class OpenRentalServer
 {
     public RentalServerRolesResult Execute(string serverId)
     {
-        Log.Debug("[RentalServer] OpenRentalServer.Execute: serverId={ServerId}", serverId);
         var last = UserManager.Instance.GetLastAvailableUser();
         if (last == null)
         {
-            Log.Debug("[RentalServer] OpenRentalServer: 用户未登录");
             return new RentalServerRolesResult { NotLogin = true };
         }
         if (string.IsNullOrWhiteSpace(serverId))
@@ -33,7 +31,6 @@ public class OpenRentalServer
         }
         try
         {
-            if (AppState.Debug) Log.Information("打开租赁服: serverId={ServerId}, account={AccountId}", serverId, last.UserId);
             var entities = AppState.X19.GetRentalGameRolesList(last.UserId, last.AccessToken, serverId);
             var items = entities.Data.Select(r => new RentalRoleItem { Id = r.Name, Name = r.Name }).ToList();
             return new RentalServerRolesResult { Success = true, ServerId = serverId, Items = items };
@@ -53,7 +50,6 @@ public class OpenRentalServer
         {
             var u = UserManager.Instance.GetAvailableUser(accountId);
             if (u == null) return new RentalServerRolesResult { NotLogin = true };
-            if (AppState.Debug) Log.Information("打开租赁服: serverId={ServerId}, account={AccountId}", serverId, u.UserId);
             var entities = AppState.X19.GetRentalGameRolesList(u.UserId, u.AccessToken, serverId);
             var items = entities.Data.Select(r => new RentalRoleItem { Id = r.Name, Name = r.Name }).ToList();
             return new RentalServerRolesResult { Success = true, ServerId = serverId, Items = items };

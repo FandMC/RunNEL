@@ -9,7 +9,6 @@ the Free Software Foundation, either version 3 of the License, or
 */
 using System.Linq;
 using Codexus.Cipher.Entities.WPFLauncher.NetGame;
-using RunNEL.Utils;
 using Serilog;
 using RunNEL.type;
 using RunNEL.Manager;

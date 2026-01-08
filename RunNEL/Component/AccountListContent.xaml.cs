@@ -16,7 +16,7 @@ using RunNEL.Manager;
 using RunNEL.Handlers.Login;
 using Serilog;
 
-namespace RunNEL
+namespace RunNEL.Component
 {
     public sealed partial class AccountListContent : UserControl
     {

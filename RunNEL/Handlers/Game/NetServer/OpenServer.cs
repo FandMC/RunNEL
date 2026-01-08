@@ -12,7 +12,6 @@ using System.Linq;
 using Codexus.Cipher.Entities;
 using Codexus.Cipher.Entities.WPFLauncher.NetGame;
 using RunNEL.type;
-using RunNEL.Utils;
 using RunNEL.Manager;
 using RunNEL.Entities.Web.NetGame;
 using Serilog;
@@ -32,7 +31,7 @@ public class OpenServer
         try
         {
             if (AppState.Debug) Log.Information("打开服务器: serverId={ServerId}, account={AccountId}", serverId, last.UserId);
-            Codexus.Cipher.Entities.Entities<EntityGameCharacter> entities = AppState.X19.QueryNetGameCharacters(last.UserId, last.AccessToken, serverId);
+            Entities<EntityGameCharacter> entities = AppState.X19.QueryNetGameCharacters(last.UserId, last.AccessToken, serverId);
             var items = entities.Data.Select(r => new RoleItem { Id = r.Name, Name = r.Name }).ToList();
             return new ServerRolesResult { Success = true, ServerId = serverId, Items = items };
         }
@@ -52,7 +51,7 @@ public class OpenServer
             var u = UserManager.Instance.GetAvailableUser(accountId);
             if (u == null) return new ServerRolesResult { NotLogin = true };
             if (AppState.Debug) Log.Information("打开服务器: serverId={ServerId}, account={AccountId}", serverId, u.UserId);
-            Codexus.Cipher.Entities.Entities<EntityGameCharacter> entities = AppState.X19.QueryNetGameCharacters(u.UserId, u.AccessToken, serverId);
+            Entities<EntityGameCharacter> entities = AppState.X19.QueryNetGameCharacters(u.UserId, u.AccessToken, serverId);
             var items = entities.Data.Select(r => new RoleItem { Id = r.Name, Name = r.Name }).ToList();
             return new ServerRolesResult { Success = true, ServerId = serverId, Items = items };
         }

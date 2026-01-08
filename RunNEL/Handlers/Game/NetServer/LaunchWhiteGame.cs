@@ -116,7 +116,6 @@ public class LaunchWhiteGame
         GameManager.Instance.AddLauncher(launcher);
 
         await InterConn.GameStart(userId, accessToken, serverId);
-        await X19.InterconnectionApi.GameStartAsync(userId, accessToken, serverId);
 
         ReportProgress(100, "启动完成");
         Log.Information("白端启动成功: ServerId={ServerId}, Role={Role}, ServerAddress={Addr}:{Port}", serverId, roleId, serverIp, serverPort);

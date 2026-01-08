@@ -14,7 +14,6 @@ using Codexus.Cipher.Protocol;
 using Codexus.Cipher.Utils.Exception;
 using RunNEL.Entities.Web;
 using RunNEL.Manager;
-using RunNEL.type;
 using Serilog;
 
 namespace RunNEL.Handlers.Login;
@@ -30,9 +29,9 @@ public class LoginX19
                 return new { type = "login_x19_error", message = "邮箱或密码不能为空" };
             }
 
-            AppState.Services!.X19.InitializeDeviceAsync().GetAwaiter().GetResult();
-
-            var wpf = AppState.X19;
+            InternalQuery.Initialize();
+            using var wpf = new WPFLauncher();
+            
             Log.Information("[LoginX19] 正在使用邮箱登录: {Email}", email);
             var mPayUser = wpf.LoginWithEmailAsync(email, password).GetAwaiter().GetResult();
             Log.Information("[LoginX19] 邮箱登录成功，获取设备信息");
@@ -40,6 +39,9 @@ public class LoginX19
             var cookieRequest = WPFLauncher.GenerateCookie(mPayUser, device);
             Log.Information("[LoginX19] 生成Cookie成功，正在登录");
             var (authOtp, channel) = wpf.LoginWithCookie(cookieRequest);
+
+            Log.Information("Login with email: {UserId} Channel: {LoginChannel}", authOtp.EntityId, channel);
+            Log.Debug("User details: {UserId},{Token}", authOtp.EntityId, authOtp.Token);
 
             UserManager.Instance.AddUserToMaintain(authOtp);
             UserManager.Instance.AddUser(new EntityUser

@@ -17,15 +17,16 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
+using RunNEL.Component;
 
 using Windows.UI;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage.Pickers;
 using Serilog;
 
-namespace RunNEL
+namespace RunNEL.Page
 {
-    public sealed partial class HomePage : Page
+    public sealed partial class HomePage
     {
         public static string PageTitle => "概括";
 

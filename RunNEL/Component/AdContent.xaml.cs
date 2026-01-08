@@ -17,7 +17,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI;
 using Microsoft.UI.Xaml.Shapes;
 
-namespace RunNEL
+namespace RunNEL.Component
 {
     public sealed partial class AdContent : UserControl
     {

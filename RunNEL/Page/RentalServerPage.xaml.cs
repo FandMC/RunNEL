@@ -18,14 +18,15 @@ using System.ComponentModel;
 using RunNEL.Manager;
 using Windows.ApplicationModel.DataTransfer;
 using Codexus.Development.SDK.Entities;
+using RunNEL.Component;
 using RunNEL.Entities.Web.RentalGame;
 using Serilog;
 using RunNEL.Utils;
 using static RunNEL.Utils.StaTaskRunner;
 
-namespace RunNEL
+namespace RunNEL.Page
 {
-    public sealed partial class RentalServerPage : Page, INotifyPropertyChanged
+    public sealed partial class RentalServerPage : INotifyPropertyChanged
     {
         public static string PageTitle => "租赁服";
         public ObservableCollection<RentalServerItem> Servers { get; } = new ObservableCollection<RentalServerItem>();

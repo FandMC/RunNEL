@@ -17,10 +17,11 @@ using System.Collections.ObjectModel;
     using System.IO;
 using RunNEL.Utils;
 using System.Collections.Generic;
+using RunNEL.Component;
 
-namespace RunNEL
+namespace RunNEL.Page
 {
-    public sealed partial class ToolsPage : Page
+    public sealed partial class ToolsPage
     {
         public static string PageTitle => "工具";
         ObservableCollection<string> _logLines = new ObservableCollection<string>();

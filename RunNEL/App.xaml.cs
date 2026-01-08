@@ -13,6 +13,7 @@ using System.Linq;
 using Microsoft.UI.Xaml;
 using Serilog;
 using System.Threading.Tasks;
+using Codexus.Cipher.Protocol;
 using Codexus.Development.SDK.Manager;
 using RunNEL.Core.Utils;
 using Codexus.Interceptors;
@@ -51,7 +52,7 @@ namespace RunNEL
 
                     KillVeta.Run();
                     AppState.Services = await CreateServicesAsync();
-                    await AppState.Services.X19.InitializeDeviceAsync();
+                    InternalQuery.Initialize();
 
                     await InitializeSystemComponentsAsync();
                 }
@@ -113,15 +114,13 @@ namespace RunNEL
 
         async Task<Services> CreateServicesAsync()
         {
-            var c4399 = new C4399();
-            var x19 = new X19();
             var yggdrasil = new StandardYggdrasil(new YggdrasilData
             {
-                LauncherVersion = x19.GameVersion,
+                LauncherVersion = WPFLauncher.GetLatestVersionAsync().GetAwaiter().GetResult(),
                 Channel = "netease",
                 CrcSalt = string.Empty
             });
-            return new Services(c4399, x19, yggdrasil);
+            return new Services(yggdrasil);
         }
         
         private void App_UnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)

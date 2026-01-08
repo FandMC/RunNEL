@@ -15,7 +15,7 @@ using Microsoft.UI.Xaml;
 using RunNEL.Manager;
 using System.Reflection;
 
-namespace RunNEL
+namespace RunNEL.Component
 {
     public sealed partial class AddRoleContent : UserControl
     {

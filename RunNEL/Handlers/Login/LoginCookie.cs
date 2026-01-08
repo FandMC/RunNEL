@@ -8,11 +8,9 @@ the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
 */
 using System;
-using System.Linq;
 using System.Text.Json;
 using Codexus.Cipher.Entities.WPFLauncher;
 using RunNEL.Manager;
-using RunNEL.Entities;
 
 namespace RunNEL.Handlers.Login
 {
@@ -25,7 +23,7 @@ namespace RunNEL.Handlers.Login
                 EntityX19CookieRequest req;
                 try
                 {
-                    req = JsonSerializer.Deserialize<EntityX19CookieRequest>(cookie ?? string.Empty) ?? new EntityX19CookieRequest { Json = cookie ?? string.Empty };
+                    req = JsonSerializer.Deserialize<EntityX19CookieRequest>(cookie) ?? new EntityX19CookieRequest { Json = cookie};
                 }
                 catch
                 {
@@ -52,9 +50,9 @@ namespace RunNEL.Handlers.Login
             {
                 return new { type = "login_error", message = "当前cookie过期了" };
             }
-            catch (System.Exception ex)
+            catch (Exception ex)
             {
-                return new { type = "login_error", message = ex.Message ?? "登录失败" };
+                return new { type = "login_error", message = ex.Message};
             }
         }
     }

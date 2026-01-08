@@ -16,6 +16,7 @@ using Microsoft.UI.Windowing;
 using WinRT.Interop;
 using Microsoft.UI.Composition.SystemBackdrops;
 using Microsoft.UI.Xaml.Media;
+using RunNEL.Page;
 using RunNEL.Utils;
 using RunNEL.Handlers.Plugin;
 using RunNEL.type;
@@ -40,7 +41,7 @@ namespace RunNEL
             IntPtr hWnd = WindowNative.GetWindowHandle(this);
             WindowId windowId = Win32Interop.GetWindowIdFromWindow(hWnd);
             _appWindow = AppWindow.GetFromWindowId(windowId);
-            _appWindow.Title = "Open NEL";
+            _appWindow.Title = "Run NEL";
             AppTitleTextBlock.Text = _appWindow.Title;
             ApplyThemeFromSettings();
             InitializeMainNavigationIfNeeded();
