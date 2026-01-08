@@ -20,7 +20,7 @@ using Serilog;
 
 namespace RunNEL.Page
 {
-    public sealed partial class SkinPage : INotifyPropertyChanged
+    public sealed partial class SkinPage : Microsoft.UI.Xaml.Controls.Page , INotifyPropertyChanged
     {
         public static string PageTitle => "皮肤";
         public ObservableCollection<SkinItem> Skins { get; } = new ObservableCollection<SkinItem>();

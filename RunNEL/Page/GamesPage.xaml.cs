@@ -18,7 +18,7 @@ using RunNEL.Handlers.Game;
 
 namespace RunNEL.Page
 {
-    public sealed partial class GamesPage
+    public sealed partial class GamesPage : Microsoft.UI.Xaml.Controls.Page
     {
         public static string PageTitle => "游戏";
         public ObservableCollection<GameSessionItem> Sessions { get; } = new ObservableCollection<GameSessionItem>();

@@ -21,7 +21,7 @@ using RunNEL.Component;
 
 namespace RunNEL.Page
 {
-    public sealed partial class ToolsPage
+    public sealed partial class ToolsPage : Microsoft.UI.Xaml.Controls.Page
     {
         public static string PageTitle => "工具";
         ObservableCollection<string> _logLines = new ObservableCollection<string>();

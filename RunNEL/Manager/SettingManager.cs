@@ -21,26 +21,17 @@ namespace RunNEL.Manager;
 public class SettingManager
 {
     private const string SettingsFilePath = "setting.json";
-    private static readonly JsonSerializerOptions JsonOptions = new JsonSerializerOptions { WriteIndented = true };
-    private static readonly SemaphoreSlim InstanceLock = new SemaphoreSlim(1, 1);
-    private static SettingManager? _instance;
-    private readonly SemaphoreSlim _saveSemaphore = new SemaphoreSlim(1, 1);
-    private SettingData _settings = new SettingData();
+    private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
+    private static readonly Lazy<SettingManager> _lazy = new(() => new SettingManager());
+    public static SettingManager Instance => _lazy.Value;
 
-    public static SettingManager Instance
-    {
-        get
-        {
-            if (_instance != null) return _instance;
-            InstanceLock.Wait();
-            try { return _instance ?? (_instance = new SettingManager()); }
-            finally { InstanceLock.Release(); }
-        }
-    }
+    private readonly SemaphoreSlim _saveLock = new(1, 1);
+    private SettingData _settings = new();
 
     private SettingManager()
     {
         ReadFromDisk();
+        _settings.PropertyChanged += (_, _) => SaveToDisk();
     }
 
     public SettingData Get() => _settings;
@@ -48,9 +39,7 @@ public class SettingManager
     public ElementTheme GetAppTheme()
     {
         var mode = _settings.ThemeMode?.Trim().ToLowerInvariant() ?? "system";
-        if (mode == "light") return ElementTheme.Light;
-        if (mode == "dark") return ElementTheme.Dark;
-        return ElementTheme.Default;
+        return mode switch { "light" => ElementTheme.Light, "dark" => ElementTheme.Dark, _ => ElementTheme.Default };
     }
 
     public void ApplyTheme(ContentDialog dialog) => dialog.RequestedTheme = GetAppTheme();
@@ -62,50 +51,24 @@ public class SettingManager
         return port > 0 ? $"{ip}:{port}" : ip;
     }
 
-    public void Update(SettingData data)
-    {
-        _settings = data ?? new SettingData();
-        SaveToDisk();
-    }
-
     public void ReadFromDisk()
     {
         try
         {
-            if (!File.Exists(SettingsFilePath))
-            {
-                Log.Information("未找到设置文件，使用默认设置");
-                _settings = new SettingData();
-                return;
-            }
-            var text = File.ReadAllText(SettingsFilePath);
-            var obj = JsonSerializer.Deserialize<SettingData>(text) ?? new SettingData();
+            if (!File.Exists(SettingsFilePath)) { _settings = new(); return; }
+            var obj = JsonSerializer.Deserialize<SettingData>(File.ReadAllText(SettingsFilePath)) ?? new();
             _settings = obj;
-            Log.Information("设置已从磁盘加载");
+            _settings.PropertyChanged += (_, _) => SaveToDisk();
+            Log.Information("设置已加载");
         }
-        catch (Exception ex)
-        {
-            Log.Error(ex, "加载设置失败，使用默认值");
-            _settings = new SettingData();
-        }
+        catch (Exception ex) { Log.Error(ex, "加载设置失败"); _settings = new(); }
     }
 
     public void SaveToDisk()
     {
-        _saveSemaphore.Wait();
-        try
-        {
-            var text = JsonSerializer.Serialize(_settings, JsonOptions);
-            File.WriteAllText(SettingsFilePath, text);
-            Log.Debug("设置已保存到磁盘");
-        }
-        catch (Exception ex)
-        {
-            Log.Error(ex, "保存设置失败");
-        }
-        finally
-        {
-            _saveSemaphore.Release();
-        }
+        if (!_saveLock.Wait(0)) return;
+        try { File.WriteAllText(SettingsFilePath, JsonSerializer.Serialize(_settings, JsonOptions)); }
+        catch (Exception ex) { Log.Error(ex, "保存设置失败"); }
+        finally { _saveLock.Release(); }
     }
 }

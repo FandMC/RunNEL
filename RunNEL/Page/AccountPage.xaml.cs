@@ -20,7 +20,7 @@ using Serilog;
 
 namespace RunNEL.Page
 {
-    public sealed partial class AccountPage
+    public sealed partial class AccountPage : Microsoft.UI.Xaml.Controls.Page
     {
         public static string PageTitle => "账号管理";
         public ObservableCollection<AccountModel> Accounts { get; } = new ObservableCollection<AccountModel>();

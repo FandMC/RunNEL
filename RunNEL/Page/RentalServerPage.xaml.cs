@@ -26,7 +26,7 @@ using static RunNEL.Utils.StaTaskRunner;
 
 namespace RunNEL.Page
 {
-    public sealed partial class RentalServerPage : INotifyPropertyChanged
+    public sealed partial class RentalServerPage : Microsoft.UI.Xaml.Controls.Page , INotifyPropertyChanged
     {
         public static string PageTitle => "租赁服";
         public ObservableCollection<RentalServerItem> Servers { get; } = new ObservableCollection<RentalServerItem>();

@@ -32,16 +32,10 @@ public class LoginX19
             InternalQuery.Initialize();
             using var wpf = new WPFLauncher();
             
-            Log.Information("[LoginX19] 正在使用邮箱登录: {Email}", email);
             var mPayUser = wpf.LoginWithEmailAsync(email, password).GetAwaiter().GetResult();
-            Log.Information("[LoginX19] 邮箱登录成功，获取设备信息");
             var device = wpf.MPay.GetDevice();
             var cookieRequest = WPFLauncher.GenerateCookie(mPayUser, device);
-            Log.Information("[LoginX19] 生成Cookie成功，正在登录");
             var (authOtp, channel) = wpf.LoginWithCookie(cookieRequest);
-
-            Log.Information("Login with email: {UserId} Channel: {LoginChannel}", authOtp.EntityId, channel);
-            Log.Debug("User details: {UserId},{Token}", authOtp.EntityId, authOtp.Token);
 
             UserManager.Instance.AddUserToMaintain(authOtp);
             UserManager.Instance.AddUser(new EntityUser

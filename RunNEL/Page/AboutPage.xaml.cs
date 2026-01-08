@@ -20,7 +20,7 @@ using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace RunNEL.Page
 {
-    public sealed partial class AboutPage
+    public sealed partial class AboutPage : Microsoft.UI.Xaml.Controls.Page
     {
         public static string PageTitle => "关于";
         

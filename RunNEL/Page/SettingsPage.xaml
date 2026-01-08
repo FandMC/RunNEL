@@ -2,61 +2,74 @@
     x:Class="RunNEL.Page.SettingsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:RunNEL"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
-        <ScrollViewer VerticalScrollBarVisibility="Auto" VerticalScrollMode="Auto" HorizontalScrollBarVisibility="Disabled">
-        <StackPanel Padding="24" Spacing="16" MaxWidth="600" HorizontalAlignment="Center">
-            <TextBlock Text="外观" Style="{StaticResource TitleTextBlockStyle}"/>
-            <Grid Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="8" Padding="16">
-                <StackPanel Spacing="8">
-                    <TextBlock Text="主题" Style="{StaticResource SubtitleTextBlockStyle}"/>
-                    <RadioButtons x:Name="ThemeRadios" SelectionChanged="ThemeRadios_SelectionChanged">
-                        <x:String>跟随系统</x:String>
-                        <x:String>浅色</x:String>
-                        <x:String>深色</x:String>
-                    </RadioButtons>
-                </StackPanel>
-            </Grid>
+    <NavigationView x:Name="SettingsNav" PaneDisplayMode="Top" IsBackButtonVisible="Collapsed" IsSettingsVisible="False"
+                    SelectionChanged="SettingsNav_SelectionChanged">
+        <NavigationView.MenuItems>
+            <NavigationViewItem Tag="appearance" Content="外观" IsSelected="True"/>
+            <NavigationViewItem Tag="function" Content="功能"/>
+            <NavigationViewItem Tag="proxy" Content="网络代理"/>
+        </NavigationView.MenuItems>
 
-            <Grid Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="8" Padding="16">
-                <StackPanel Spacing="8">
-                    <TextBlock Text="背景样式" Style="{StaticResource SubtitleTextBlockStyle}"/>
-                    <RadioButtons x:Name="BackdropRadios" SelectionChanged="BackdropRadios_SelectionChanged">
-                        <x:String>Mica</x:String>
-                        <x:String>亚克力</x:String>
-                    </RadioButtons>
-                </StackPanel>
-            </Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+            <StackPanel Spacing="12" MaxWidth="600" HorizontalAlignment="Left">
 
-            <Grid Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="8" Padding="16">
-                <StackPanel Spacing="8">
-                    <TextBlock Text="功能" Style="{StaticResource SubtitleTextBlockStyle}"/>
-                    <ToggleSwitch x:Name="AutoCopyIpSwitch" Toggled="AutoCopyIpSwitch_Toggled" OnContent="开" OffContent="关" Header="启动成功后自动复制连接IP"/>
-                    <TextBlock Text="检测封禁后的操作" Margin="0,8,0,0"/>
-                    <ComboBox x:Name="AutoDisconnectOnBanCombo" SelectionChanged="AutoDisconnectOnBanCombo_SelectionChanged" Width="200">
-                        <ComboBoxItem Tag="none" Content="无操作"/>
-                        <ComboBoxItem Tag="close" Content="关闭此通道"/>
-                        <ComboBoxItem Tag="switch" Content="关闭通道并启动其他角色"/>
-                    </ComboBox>
-                    <ToggleSwitch x:Name="DebugSwitch" Toggled="DebugSwitch_Toggled" OnContent="开" OffContent="关" Header="调试模式"/>
+                <!-- 外观 -->
+                <StackPanel x:Name="AppearancePanel" Spacing="12">
+                    <Grid Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="8" Padding="16">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="主题" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                            <RadioButtons x:Name="ThemeRadios" SelectionChanged="ThemeRadios_SelectionChanged">
+                                <x:String>跟随系统</x:String>
+                                <x:String>浅色</x:String>
+                                <x:String>深色</x:String>
+                            </RadioButtons>
+                        </StackPanel>
+                    </Grid>
+                    <Grid Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="8" Padding="16">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="背景样式" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                            <RadioButtons x:Name="BackdropRadios" SelectionChanged="BackdropRadios_SelectionChanged">
+                                <x:String>Mica</x:String>
+                                <x:String>亚克力</x:String>
+                            </RadioButtons>
+                        </StackPanel>
+                    </Grid>
                 </StackPanel>
-            </Grid>
 
-            <Grid Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="8" Padding="16">
-                <StackPanel Spacing="8">
-                    <TextBlock Text="网络代理" Style="{StaticResource SubtitleTextBlockStyle}"/>
-                    <ToggleSwitch x:Name="Socks5EnableSwitch" Toggled="Socks5EnableSwitch_Toggled" OnContent="开" OffContent="关" Header="启用 Socks5 代理"/>
-                    <TextBox x:Name="Socks5HostBox" Header="Socks5 主机" TextChanged="Socks5HostBox_TextChanged"/>
-                    <NumberBox x:Name="Socks5PortBox" Header="Socks5 端口" Minimum="0" Maximum="65535" ValueChanged="Socks5PortBox_ValueChanged"/>
-                    <TextBox x:Name="Socks5UsernameBox" Header="用户名" TextChanged="Socks5UsernameBox_TextChanged"/>
-                    <PasswordBox x:Name="Socks5PasswordBox" Header="密码" PasswordChanged="Socks5PasswordBox_PasswordChanged"/>
+                <!-- 功能 -->
+                <StackPanel x:Name="FunctionPanel" Spacing="12" Visibility="Collapsed">
+                    <Grid Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="8" Padding="16">
+                        <StackPanel Spacing="8">
+                            <ToggleSwitch x:Name="AutoCopyIpSwitch" Toggled="AutoCopyIpSwitch_Toggled" OnContent="开" OffContent="关" Header="启动成功后自动复制连接IP"/>
+                            <TextBlock Text="检测封禁后的操作" Margin="0,8,0,0"/>
+                            <ComboBox x:Name="AutoDisconnectOnBanCombo" SelectionChanged="AutoDisconnectOnBanCombo_SelectionChanged" Width="220">
+                                <ComboBoxItem Tag="none" Content="无操作"/>
+                                <ComboBoxItem Tag="close" Content="关闭此通道"/>
+                                <ComboBoxItem Tag="switch" Content="关闭通道并启动其他角色"/>
+                            </ComboBox>
+                            <ToggleSwitch x:Name="DebugSwitch" Toggled="DebugSwitch_Toggled" OnContent="开" OffContent="关" Header="调试模式"/>
+                        </StackPanel>
+                    </Grid>
                 </StackPanel>
-            </Grid>
-        </StackPanel>
+
+                <!-- 网络代理 -->
+                <StackPanel x:Name="ProxyPanel" Spacing="12" Visibility="Collapsed">
+                    <Grid Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="8" Padding="16">
+                        <StackPanel Spacing="8">
+                            <ToggleSwitch x:Name="Socks5EnableSwitch" Toggled="Socks5EnableSwitch_Toggled" OnContent="开" OffContent="关" Header="启用 Socks5 代理"/>
+                            <TextBox x:Name="Socks5HostBox" Header="Socks5 主机" TextChanged="Socks5HostBox_TextChanged"/>
+                            <NumberBox x:Name="Socks5PortBox" Header="Socks5 端口" Minimum="0" Maximum="65535" ValueChanged="Socks5PortBox_ValueChanged"/>
+                            <TextBox x:Name="Socks5UsernameBox" Header="用户名" TextChanged="Socks5UsernameBox_TextChanged"/>
+                            <PasswordBox x:Name="Socks5PasswordBox" Header="密码" PasswordChanged="Socks5PasswordBox_PasswordChanged"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+            </StackPanel>
         </ScrollViewer>
-    </Grid>
+    </NavigationView>
 </Page>
