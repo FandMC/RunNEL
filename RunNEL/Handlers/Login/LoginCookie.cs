@@ -27,7 +27,7 @@ namespace RunNEL.Handlers.Login
                 }
                 catch
                 {
-                    req = new EntityX19CookieRequest { Json = cookie ?? string.Empty };
+                    req = new EntityX19CookieRequest { Json = cookie };
                 }
                 var (authOtp, channel) = RunNEL.type.AppState.X19.LoginWithCookie(req);
                 UserManager.Instance.AddUserToMaintain(authOtp);

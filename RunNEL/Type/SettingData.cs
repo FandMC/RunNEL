@@ -7,23 +7,41 @@ it under the terms of the GNU General Public License as published by
 the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
 */
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 
 namespace RunNEL.type;
 
-public class SettingData
+public class SettingData : INotifyPropertyChanged
 {
-    [JsonPropertyName("themeMode")] public string ThemeMode { get; set; } = "image";
-    [JsonPropertyName("themeColor")] public string ThemeColor { get; set; } = "#181818";
-    [JsonPropertyName("themeImage")] public string ThemeImage { get; set; } = string.Empty;
-    [JsonPropertyName("backdrop")] public string Backdrop { get; set; } = "mica";
-    [JsonPropertyName("autoCopyIpOnStart")] public bool AutoCopyIpOnStart { get; set; } = false;
-    [JsonPropertyName("debug")] public bool Debug { get; set; } = false;
-    [JsonPropertyName("autoDisconnectOnBan")] public string AutoDisconnectOnBan { get; set; } = "none";
-    [JsonPropertyName("socks5Enabled")] public bool Socks5Enabled { get; set; } = false;
+    public event PropertyChangedEventHandler? PropertyChanged;
+    private void Set<T>(ref T field, T value, [CallerMemberName] string? name = null)
+    {
+        if (Equals(field, value)) return;
+        field = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+    }
 
-    [JsonPropertyName("socks5Address")] public string Socks5Address { get; set; } = string.Empty;
-    [JsonPropertyName("socks5Port")] public int Socks5Port { get; set; } = 1080;
-    [JsonPropertyName("socks5Username")] public string Socks5Username { get; set; } = string.Empty;
-    [JsonPropertyName("socks5Password")] public string Socks5Password { get; set; } = string.Empty;
+    private string _themeMode = "system";
+    private string _backdrop = "mica";
+    private bool _autoCopyIpOnStart;
+    private bool _debug;
+    private string _autoDisconnectOnBan = "none";
+    private bool _socks5Enabled;
+    private string _socks5Address = string.Empty;
+    private int _socks5Port = 1080;
+    private string _socks5Username = string.Empty;
+    private string _socks5Password = string.Empty;
+
+    [JsonPropertyName("themeMode")] public string ThemeMode { get => _themeMode; set => Set(ref _themeMode, value); }
+    [JsonPropertyName("backdrop")] public string Backdrop { get => _backdrop; set => Set(ref _backdrop, value); }
+    [JsonPropertyName("autoCopyIpOnStart")] public bool AutoCopyIpOnStart { get => _autoCopyIpOnStart; set => Set(ref _autoCopyIpOnStart, value); }
+    [JsonPropertyName("debug")] public bool Debug { get => _debug; set => Set(ref _debug, value); }
+    [JsonPropertyName("autoDisconnectOnBan")] public string AutoDisconnectOnBan { get => _autoDisconnectOnBan; set => Set(ref _autoDisconnectOnBan, value); }
+    [JsonPropertyName("socks5Enabled")] public bool Socks5Enabled { get => _socks5Enabled; set => Set(ref _socks5Enabled, value); }
+    [JsonPropertyName("socks5Address")] public string Socks5Address { get => _socks5Address; set => Set(ref _socks5Address, value); }
+    [JsonPropertyName("socks5Port")] public int Socks5Port { get => _socks5Port; set => Set(ref _socks5Port, value); }
+    [JsonPropertyName("socks5Username")] public string Socks5Username { get => _socks5Username; set => Set(ref _socks5Username, value); }
+    [JsonPropertyName("socks5Password")] public string Socks5Password { get => _socks5Password; set => Set(ref _socks5Password, value); }
 }

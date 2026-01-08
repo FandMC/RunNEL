@@ -29,7 +29,7 @@ using static RunNEL.Utils.StaTaskRunner;
 
 namespace RunNEL.Page;
 
-public sealed partial class NetworkServerPage : INotifyPropertyChanged
+public sealed partial class NetworkServerPage : Microsoft.UI.Xaml.Controls.Page , INotifyPropertyChanged
 {
     public static string PageTitle => "网络服务器";
 

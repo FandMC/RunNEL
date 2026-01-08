@@ -26,7 +26,7 @@ using Serilog;
 
 namespace RunNEL.Page
 {
-    public sealed partial class HomePage
+    public sealed partial class HomePage : Microsoft.UI.Xaml.Controls.Page
     {
         public static string PageTitle => "概括";
 

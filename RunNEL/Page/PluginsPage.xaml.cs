@@ -21,7 +21,7 @@ using RunNEL.Utils;
 
 namespace RunNEL.Page
 {
-    public sealed partial class PluginsPage
+    public sealed partial class PluginsPage : Microsoft.UI.Xaml.Controls.Page
     {
         public static string PageTitle => "插件";
 

@@ -8,6 +8,7 @@ the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
 */
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
@@ -47,27 +48,28 @@ namespace RunNEL
             InitializeMainNavigationIfNeeded();
         }
 
+        private static readonly Dictionary<string, (Type Page, string Title)> Pages = new()
+        {
+            ["HomePage"] = (typeof(HomePage), HomePage.PageTitle),
+            ["AccountPage"] = (typeof(AccountPage), AccountPage.PageTitle),
+            ["NetworkServerPage"] = (typeof(NetworkServerPage), NetworkServerPage.PageTitle),
+            ["RentalServerPage"] = (typeof(RentalServerPage), RentalServerPage.PageTitle),
+            ["PluginsPage"] = (typeof(PluginsPage), PluginsPage.PageTitle),
+            ["GamesPage"] = (typeof(GamesPage), GamesPage.PageTitle),
+            ["SkinPage"] = (typeof(SkinPage), SkinPage.PageTitle),
+            ["ToolsPage"] = (typeof(ToolsPage), ToolsPage.PageTitle),
+            ["AboutPage"] = (typeof(AboutPage), AboutPage.PageTitle),
+        };
+
         private void NavView_Loaded(object sender, RoutedEventArgs e)
         {
             InitializeMainNavigationIfNeeded();
         }
 
-        private void AddNavItem(Symbol icon, string pageName)
+        private void AddNavItem(Symbol icon, string key)
         {
-            string fullPageName = "RunNEL." + pageName;
-            Type pageType = Type.GetType(fullPageName);
-            if (pageType != null)
-            {
-                var prop = pageType.GetProperty("PageTitle", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
-                string title = prop?.GetValue(null) as string ?? pageType.Name;
-
-                NavView.MenuItems.Add(new NavigationViewItem
-                {
-                    Icon = new SymbolIcon(icon),
-                    Content = title,
-                    Tag = pageName
-                });
-            }
+            if (!Pages.TryGetValue(key, out var info)) return;
+            NavView.MenuItems.Add(new NavigationViewItem { Icon = new SymbolIcon(icon), Content = info.Title, Tag = key });
         }
 
         void InitializeMainNavigationIfNeeded()
@@ -99,19 +101,14 @@ namespace RunNEL
 
         private void NavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
         {
+            var transition = new Microsoft.UI.Xaml.Media.Animation.SlideNavigationTransitionInfo { Effect = Microsoft.UI.Xaml.Media.Animation.SlideNavigationTransitionEffect.FromRight };
             if (args.IsSettingsSelected)
             {
-                ContentFrame.Navigate(typeof(SettingsPage));
+                ContentFrame.Navigate(typeof(SettingsPage), null, transition);
             }
-            else
+            else if (args.SelectedItem is NavigationViewItem { Tag: string key } && Pages.TryGetValue(key, out var info))
             {
-                var selectedItem = (NavigationViewItem)args.SelectedItem;
-                if (selectedItem != null)
-                {
-                    string pageName = "RunNEL." + selectedItem.Tag.ToString();
-                    Type pageType = Type.GetType(pageName);
-                    ContentFrame.Navigate(pageType);
-                }
+                ContentFrame.Navigate(info.Page, null, transition);
             }
         }
 
