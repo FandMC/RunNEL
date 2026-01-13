@@ -10,11 +10,13 @@ the Free Software Foundation, either version 3 of the License, or
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Microsoft.UI.Xaml;
 using Serilog;
 using System.Threading.Tasks;
 using Codexus.Cipher.Protocol;
 using Codexus.Development.SDK.Manager;
+using Codexus.Game.Launcher.Utils;
 using RunNEL.Core.Utils;
 using Codexus.Interceptors;
 using RunNEL.type;
@@ -23,6 +25,8 @@ using Codexus.OpenSDK.Yggdrasil;
 using Codexus.OpenSDK.Entities.Yggdrasil;
 using RunNEL.Manager;
 using RunNEL.Utils;
+using FileUtil = RunNEL.Utils.FileUtil;
+using LFileUtil = Codexus.Game.Launcher.Utils.FileUtil;
 
 namespace RunNEL
 {
@@ -47,6 +51,7 @@ namespace RunNEL
             {
                 try
                 {
+                    LFileUtil.CreateDirectorySafe(PathUtil.CustomModsPath);
                     AppState.Debug = Debug.Get();
                     AppState.AutoDisconnectOnBan = SettingManager.Instance.Get().AutoDisconnectOnBan;
 

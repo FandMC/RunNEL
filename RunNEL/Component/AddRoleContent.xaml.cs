@@ -9,17 +9,22 @@ the Free Software Foundation, either version 3 of the License, or
 */
 using Microsoft.UI.Xaml.Controls;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
+using RunNEL.Entities.Web.NetGame;
+using RunNEL.Handlers.Game.NetServer;
 using RunNEL.Manager;
-using System.Reflection;
+using static RunNEL.Utils.StaTaskRunner;
 
 namespace RunNEL.Component
 {
     public sealed partial class AddRoleContent : UserControl
     {
-        private readonly Random _random = new Random();
+        private readonly Random _random = new();
+        private string _serverId = string.Empty;
 
         public AddRoleContent()
         {
@@ -30,12 +35,21 @@ namespace RunNEL.Component
                 ElementTheme t = ElementTheme.Default;
                 if (mode == "light") t = ElementTheme.Light;
                 else if (mode == "dark") t = ElementTheme.Dark;
-                this.RequestedTheme = t;
+                RequestedTheme = t;
             }
             catch { }
         }
 
+        public void SetServerId(string serverId) => _serverId = serverId;
+
         public string RoleName => RoleNameInput.Text;
+
+        public async Task<List<RoleItem>?> CreateRoleAsync()
+        {
+            if (string.IsNullOrWhiteSpace(RoleName)) return null;
+            var result = await RunOnStaAsync(() => new CreateRoleNamed().Execute(_serverId, RoleName));
+            return result.Success ? result.Items : null;
+        }
 
         private void RandomBtn_Click(object sender, RoutedEventArgs e)
         {

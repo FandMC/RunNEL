@@ -101,14 +101,13 @@ namespace RunNEL
 
         private void NavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
         {
-            var transition = new Microsoft.UI.Xaml.Media.Animation.SlideNavigationTransitionInfo { Effect = Microsoft.UI.Xaml.Media.Animation.SlideNavigationTransitionEffect.FromRight };
             if (args.IsSettingsSelected)
             {
-                ContentFrame.Navigate(typeof(SettingsPage), null, transition);
+                ContentFrame.Navigate(typeof(SettingsPage));
             }
             else if (args.SelectedItem is NavigationViewItem { Tag: string key } && Pages.TryGetValue(key, out var info))
             {
-                ContentFrame.Navigate(info.Page, null, transition);
+                ContentFrame.Navigate(info.Page);
             }
         }
 

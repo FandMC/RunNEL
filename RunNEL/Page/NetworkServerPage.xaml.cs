@@ -8,28 +8,22 @@ the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
 */
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Codexus.Development.SDK.Entities;
-using Codexus.Game.Launcher.Entities;
 using RunNEL.Component;
 using RunNEL.Entities.Web.NetGame;
 using RunNEL.Handlers.Game.NetServer;
-using RunNEL.Manager;
 using RunNEL.Utils;
 using Serilog;
-using Windows.ApplicationModel.DataTransfer;
 using static RunNEL.Utils.StaTaskRunner;
 
 namespace RunNEL.Page;
 
-public sealed partial class NetworkServerPage : Microsoft.UI.Xaml.Controls.Page , INotifyPropertyChanged
+public sealed partial class NetworkServerPage : Microsoft.UI.Xaml.Controls.Page, INotifyPropertyChanged
 {
     public static string PageTitle => "网络服务器";
 
@@ -50,7 +44,6 @@ public sealed partial class NetworkServerPage : Microsoft.UI.Xaml.Controls.Page 
         Loaded += async (_, _) => await RefreshAsync();
     }
 
-    // ========== 数据加载 ==========
     async Task RefreshAsync(string? keyword = null)
     {
         _cts?.Cancel();
@@ -100,7 +93,6 @@ public sealed partial class NetworkServerPage : Microsoft.UI.Xaml.Controls.Page 
         finally { _imageLimiter.Release(); }
     }
 
-    // ========== UI 事件 ==========
     void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
     {
         _page = 1;
@@ -130,105 +122,19 @@ public sealed partial class NetworkServerPage : Microsoft.UI.Xaml.Controls.Page 
             panel.ItemWidth = Math.Max(240, (e.NewSize.Width - 24) / 4);
     }
 
-    // ========== 加入服务器 ==========
     async Task JoinServerAsync(string serverId, string serverName)
     {
         var openResult = await RunOnStaAsync(() => new OpenServer().Execute(serverId));
         if (!openResult.Success) { await DialogService.ShowErrorAsync(XamlRoot, openResult.Message ?? "打开失败"); return; }
 
-        var accounts = UserManager.Instance.GetAuthorizedAccounts();
-        var roles = openResult.Items;
+        var content = new JoinServerContent();
+        content.Initialize(serverId, serverName, openResult.Items);
 
-        while (true)
-        {
-            var content = new JoinServerContent();
-            content.SetAccounts(accounts.Select(a => new JoinServerContent.OptionItem { Label = a.Label, Value = a.Id }).ToList());
-            content.SetRoles(roles.Select(r => new JoinServerContent.OptionItem { Label = r.Name, Value = r.Id }).ToList());
-            content.AccountChanged += async id =>
-            {
-                await RunOnStaAsync(() => new SelectAccount().Execute(id));
-                var r = await RunOnStaAsync(() => new OpenServer().ExecuteForAccount(id, serverId));
-                if (r.Success) { roles = r.Items; DispatcherQueue.TryEnqueue(() => content.SetRoles(roles.Select(x => new JoinServerContent.OptionItem { Label = x.Name, Value = x.Id }).ToList())); }
-            };
+        var dlg = DialogService.Create(XamlRoot, "加入服务器", content, "启动", null, "关闭");
+        content.ParentDialog = dlg;
 
-            var dlg = DialogService.Create(XamlRoot, "加入服务器", content, "启动", "白端", "关闭");
-            content.ParentDialog = dlg;
-            var result = await dlg.ShowAsync();
-            var accId = content.SelectedAccountId;
-            var roleId = content.SelectedRoleId;
-
-            if (result == ContentDialogResult.Primary)
-            {
-                if (string.IsNullOrWhiteSpace(accId) || string.IsNullOrWhiteSpace(roleId)) continue;
-                await LaunchGameAsync(accId, serverId, serverName, roleId);
-                break;
-            }
-            if (result == ContentDialogResult.Secondary)
-            {
-                if (string.IsNullOrWhiteSpace(accId) || string.IsNullOrWhiteSpace(roleId)) continue;
-                LaunchWhiteGame(accId, serverId, serverName, roleId);
-                break;
-            }
-            if (result == ContentDialogResult.None && content.AddRoleRequested)
-            {
-                var newRoles = await AddRoleAsync(serverId);
-                if (newRoles != null) roles = newRoles;
-                content.ResetAddRoleRequested();
-                continue;
-            }
-            break;
-        }
-    }
-
-    async Task LaunchGameAsync(string accId, string serverId, string serverName, string roleId)
-    {
-        NotificationHost.ShowGlobal("正在准备游戏资源...", ToastLevel.Success);
-        Log.Information("启动游戏: Server={Server}, Role={Role}", serverId, roleId);
-        var r = await Task.Run(async () => await new JoinGame().Execute(accId, serverId, serverName, roleId));
-        if (r.Success)
-        {
-            NotificationHost.ShowGlobal("启动成功", ToastLevel.Success);
-            var copyText = SettingManager.Instance.GetCopyIpText(r.Ip, r.Port);
-            if (copyText != null)
-            {
-                var dp = new DataPackage(); dp.SetText(copyText); Clipboard.SetContent(dp); Clipboard.Flush();
-                NotificationHost.ShowGlobal("地址已复制", ToastLevel.Success);
-            }
-        }
-    }
-
-    void LaunchWhiteGame(string accId, string serverId, string serverName, string roleId)
-    {
-        NotificationHost.ShowGlobal("正在准备白端资源...", ToastLevel.Success);
-        var progress = new Progress<EntityProgressUpdate>(u =>
-        {
-            Log.Information("白端: {Msg} ({P}%)", u.Message, u.Percent);
-            DispatcherQueue.TryEnqueue(() => NotificationHost.ShowGlobal($"白端: {u.Message} ({u.Percent}%)", ToastLevel.Normal));
-        });
-        _ = Task.Run(async () =>
-        {
-            try
-            {
-                await RunOnStaAsync(() => new SelectAccount().Execute(accId));
-                var r = await new LaunchWhiteGame(progress).Execute(accId, serverId, serverName, roleId);
-                DispatcherQueue.TryEnqueue(() => NotificationHost.ShowGlobal(r.Success ? "白端启动成功" : $"白端失败: {r.Message}", r.Success ? ToastLevel.Success : ToastLevel.Error));
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex, "白端启动失败");
-                DispatcherQueue.TryEnqueue(() => NotificationHost.ShowGlobal($"白端失败: {ex.Message}", ToastLevel.Error));
-            }
-        });
-    }
-
-    async Task<List<RoleItem>?> AddRoleAsync(string serverId)
-    {
-        var addContent = new AddRoleContent();
-        var dlg = DialogService.Create(XamlRoot, "添加角色", addContent, "添加", null, "关闭");
-        if (await dlg.ShowAsync() != ContentDialogResult.Primary || string.IsNullOrWhiteSpace(addContent.RoleName)) return null;
-        var roleName = addContent.RoleName;
-        var r = await RunOnStaAsync(() => new CreateRoleNamed().Execute(serverId, roleName));
-        return r.Success ? r.Items : null;
+        if (await dlg.ShowAsync() == ContentDialogResult.Primary)
+            await content.LaunchAsync();
     }
 
     void UpdatePaging()

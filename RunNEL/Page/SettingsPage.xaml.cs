@@ -8,8 +8,11 @@ the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
 */
 using System;
-using Microsoft.UI.Xaml.Controls;
+using System.Numerics;
+using Microsoft.UI.Composition;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Hosting;
 using RunNEL.Manager;
 using RunNEL.type;
 
@@ -20,6 +23,8 @@ namespace RunNEL.Page
         public static string PageTitle => "设置";
         private readonly SettingData _s;
         private bool _init = true;
+        private int _currentIndex;
+        private readonly string[] _tags = { "appearance", "function", "proxy" };
 
         public SettingsPage()
         {
@@ -84,9 +89,50 @@ namespace RunNEL.Page
         private void SettingsNav_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
         {
             var tag = (args.SelectedItem as NavigationViewItem)?.Tag as string;
+            var newIndex = Array.IndexOf(_tags, tag);
+            if (newIndex < 0) newIndex = 0;
+
+            var panel = tag switch
+            {
+                "appearance" => AppearancePanel,
+                "function" => FunctionPanel,
+                "proxy" => ProxyPanel,
+                _ => AppearancePanel
+            };
+
             AppearancePanel.Visibility = tag == "appearance" ? Visibility.Visible : Visibility.Collapsed;
             FunctionPanel.Visibility = tag == "function" ? Visibility.Visible : Visibility.Collapsed;
             ProxyPanel.Visibility = tag == "proxy" ? Visibility.Visible : Visibility.Collapsed;
+
+            if (!_init && newIndex != _currentIndex)
+            {
+                var fromRight = newIndex > _currentIndex;
+                AnimatePanel(panel, fromRight);
+            }
+            _currentIndex = newIndex;
+        }
+
+        private void AnimatePanel(UIElement panel, bool fromRight)
+        {
+            var visual = ElementCompositionPreview.GetElementVisual(panel);
+            var compositor = visual.Compositor;
+
+            var offsetStart = fromRight ? 80f : -80f;
+            visual.Offset = new Vector3(offsetStart, 0, 0);
+            visual.Opacity = 0;
+
+            var offsetAnim = compositor.CreateVector3KeyFrameAnimation();
+            offsetAnim.InsertKeyFrame(0, new Vector3(offsetStart, 0, 0));
+            offsetAnim.InsertKeyFrame(1, Vector3.Zero, compositor.CreateCubicBezierEasingFunction(new Vector2(0.1f, 0.9f), new Vector2(0.2f, 1f)));
+            offsetAnim.Duration = TimeSpan.FromMilliseconds(250);
+
+            var opacityAnim = compositor.CreateScalarKeyFrameAnimation();
+            opacityAnim.InsertKeyFrame(0, 0);
+            opacityAnim.InsertKeyFrame(1, 1);
+            opacityAnim.Duration = TimeSpan.FromMilliseconds(200);
+
+            visual.StartAnimation("Offset", offsetAnim);
+            visual.StartAnimation("Opacity", opacityAnim);
         }
     }
 }

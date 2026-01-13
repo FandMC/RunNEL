@@ -22,7 +22,7 @@
 
         <Grid Grid.Row="0" x:Name="AppTitleBar" VerticalAlignment="Top" Background="Transparent" Margin="0,-1,0,0">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,6,0,6">
-                <Image x:Name="AppTitleIcon" Width="24" Height="24" Source="ms-appx:///Assets/RunNEL.png" Margin="0,0,8,0"/>
+                <TextBlock x:Name="AppTitleIcon" Text="O₂" FontSize="24" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{ThemeResource TextFillColorPrimaryBrush}"/>
                 <TextBlock x:Name="AppTitleTextBlock" Text="Run NEL" VerticalAlignment="Center"/>
             </StackPanel>
         </Grid>

@@ -18,8 +18,8 @@
             <StackPanel Spacing="12" MaxWidth="600" HorizontalAlignment="Left">
 
                 <!-- 外观 -->
-                <StackPanel x:Name="AppearancePanel" Spacing="12">
-                    <Grid Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="8" Padding="16">
+                <StackPanel x:Name="AppearancePanel" Orientation="Horizontal" Spacing="12">
+                    <Grid CornerRadius="8" Padding="16">
                         <StackPanel Spacing="8">
                             <TextBlock Text="主题" Style="{StaticResource SubtitleTextBlockStyle}"/>
                             <RadioButtons x:Name="ThemeRadios" SelectionChanged="ThemeRadios_SelectionChanged">
